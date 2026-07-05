@@ -21,6 +21,9 @@ const loginUser = async (payload: TLoginUser) => {
   }
 
   // 3. Check password
+  if (!user.password) {
+    throw new AppError(httpStatus.UNAUTHORIZED, "Invalid credentials!");
+  }
   const isPasswordMatch = await bcrypt.compare(payload.password, user.password);
   if (!isPasswordMatch) {
     throw new AppError(httpStatus.UNAUTHORIZED, "Invalid credentials!");
@@ -63,6 +66,9 @@ const changePassword = async (userData: TUser, payload: { oldPassword: string, n
   }
 
   // 3. Check password
+  if (!user.password) {
+    throw new AppError(httpStatus.UNAUTHORIZED, "Invalid credentials!");
+  }
   const isPasswordMatch = await bcrypt.compare(payload.oldPassword, user.password);
   if (!isPasswordMatch) {
     throw new AppError(httpStatus.UNAUTHORIZED, "Invalid credentials!");

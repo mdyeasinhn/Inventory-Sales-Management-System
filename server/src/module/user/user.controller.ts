@@ -33,7 +33,7 @@ const retrieveUserProfile = catchAsync(async (req, res) => {
   const { email } = req.params;
   const requester = req.user;
 
-  if (requester?.role === USER_ROLE.user && requester.email !== email) {
+  if (requester?.role === USER_ROLE.employee && requester.email !== email) {
     throw new AppError(StatusCodes.FORBIDDEN, 'You can only access your own profile.');
   }
 
@@ -51,7 +51,7 @@ const updateUserInfo = catchAsync(async (req, res) => {
   const body = req.body;
   const requester = req.user;
 
-  if (requester?.role === USER_ROLE.user && requester._id.toString() !== userId) {
+  if (requester?.role === USER_ROLE.employee && requester._id.toString() !== userId) {
     throw new AppError(StatusCodes.FORBIDDEN, 'You can only update your own profile.');
   }
 

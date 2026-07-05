@@ -8,7 +8,7 @@ import httpStatus from 'http-status-codes';
 const createUser = async (payload: NewUser) => {
   const result = await User.create({
     ...payload,
-    role: payload.role ?? USER_ROLE.user,
+    role: payload.role ?? USER_ROLE.employee,
   });
   return result
 };

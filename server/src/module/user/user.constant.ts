@@ -1,5 +1,5 @@
 export const USER_ROLE = {
-    user: 'USER',
+    employee: 'EMPLOYEE',
     manager: 'MANAGER',
     admin: 'ADMIN',
 } as const;

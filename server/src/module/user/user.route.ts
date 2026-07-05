@@ -10,11 +10,11 @@ const userRoutes = Router();
 userRoutes.get('/', auth(USER_ROLE.admin, USER_ROLE.manager), userControllers.getUsers);
 
 // Users can fetch their own profile. Managers and admins can fetch any profile.
-userRoutes.get('/:email', auth(USER_ROLE.admin, USER_ROLE.manager, USER_ROLE.user), userControllers.retrieveUserProfile);
+userRoutes.get('/:email', auth(USER_ROLE.admin, USER_ROLE.manager, USER_ROLE.employee), userControllers.retrieveUserProfile);
 
 // Users can update their own profile. Admins and managers can update any profile.
 userRoutes.put('/:userId',
-  auth(USER_ROLE.admin, USER_ROLE.manager, USER_ROLE.user),
+  auth(USER_ROLE.admin, USER_ROLE.manager, USER_ROLE.employee),
   validateRequest(userValidation.updateUserValidation),
   userControllers.updateUserInfo);
 

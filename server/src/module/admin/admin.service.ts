@@ -1,6 +1,6 @@
 import { StatusCodes } from "http-status-codes";
 import AppError from "../../error/appError";
-import Product from "../services/product.model";
+import Product from "../product/product.model";
 import User from "../user/user.model"
 import { TUser } from "../user/user.interface";
 

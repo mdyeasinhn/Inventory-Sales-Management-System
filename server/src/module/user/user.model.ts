@@ -33,8 +33,8 @@ const userSchema = new Schema<TUser>({
     },
     role: {
         type: String,
-        enum: ['USER', 'MANAGER', 'ADMIN'],
-        default: "USER"
+        enum: ['EMPLOYEE', 'MANAGER', 'ADMIN'],
+        default: "EMPLOYEE"
     },
     status: {
         type: String,
